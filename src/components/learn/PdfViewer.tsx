@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { PdfCanvasViewerProps } from "./PdfCanvasViewer";
+import type { PdfLib } from "./pdf-runtime";
 import { cn } from "@/lib/utils";
 import {
   CheckCircle2,
@@ -13,6 +13,17 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+
+export interface PdfCanvasViewerProps {
+  signedUrl: string;
+  fileName?: string | null;
+  studentLabel?: string | null;
+  allowDownload?: boolean;
+  completed?: boolean;
+  onProgress?: (percent: number) => void;
+  onComplete?: () => void;
+  onReload?: () => void;
+}
 
 type Props = PdfCanvasViewerProps;
 
