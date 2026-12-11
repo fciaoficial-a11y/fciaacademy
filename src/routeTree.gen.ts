@@ -54,7 +54,6 @@ import { Route as AuthenticatedQuizModuleIdRouteImport } from './routes/_authent
 import { Route as ApiInternalAuditCoursesRouteImport } from './routes/api/internal/audit-courses'
 import { Route as ApiInternalDiagnoseGoogleAiProRouteImport } from './routes/api/internal/diagnose-google-ai-pro'
 import { Route as ApiPublicDownloadMigrationReportRouteImport } from './routes/api/public/download-migration-report'
-import { Route as ApiPublicExportDataRouteImport } from './routes/api/public/export-data'
 import { Route as ApiPublicMigrationReportRouteImport } from './routes/api/public/migration-report'
 import { Route as CursoSlugOfertaRouteImport } from './routes/curso.$slug.oferta'
 import { Route as ApiPublicWebhooksAsaasRouteImport } from './routes/api/public/webhooks/asaas'
@@ -302,11 +301,6 @@ const ApiPublicDownloadMigrationReportRoute =
     path: '/api/public/download-migration-report',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicExportDataRoute = ApiPublicExportDataRouteImport.update({
-  id: '/api/public/export-data',
-  path: '/api/public/export-data',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicMigrationReportRoute =
   ApiPublicMigrationReportRouteImport.update({
     id: '/api/public/migration-report',
@@ -367,7 +361,6 @@ export interface FileRoutesByFullPath {
   '/api/internal/audit-courses': typeof ApiInternalAuditCoursesRoute
   '/api/internal/diagnose-google-ai-pro': typeof ApiInternalDiagnoseGoogleAiProRoute
   '/api/public/download-migration-report': typeof ApiPublicDownloadMigrationReportRoute
-  '/api/public/export-data': typeof ApiPublicExportDataRoute
   '/api/public/migration-report': typeof ApiPublicMigrationReportRoute
   '/curso/$slug/oferta': typeof CursoSlugOfertaRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -415,7 +408,6 @@ export interface FileRoutesByTo {
   '/api/internal/audit-courses': typeof ApiInternalAuditCoursesRoute
   '/api/internal/diagnose-google-ai-pro': typeof ApiInternalDiagnoseGoogleAiProRoute
   '/api/public/download-migration-report': typeof ApiPublicDownloadMigrationReportRoute
-  '/api/public/export-data': typeof ApiPublicExportDataRoute
   '/api/public/migration-report': typeof ApiPublicMigrationReportRoute
   '/curso/$slug/oferta': typeof CursoSlugOfertaRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -467,7 +459,6 @@ export interface FileRoutesById {
   '/api/internal/audit-courses': typeof ApiInternalAuditCoursesRoute
   '/api/internal/diagnose-google-ai-pro': typeof ApiInternalDiagnoseGoogleAiProRoute
   '/api/public/download-migration-report': typeof ApiPublicDownloadMigrationReportRoute
-  '/api/public/export-data': typeof ApiPublicExportDataRoute
   '/api/public/migration-report': typeof ApiPublicMigrationReportRoute
   '/curso/$slug/oferta': typeof CursoSlugOfertaRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -519,7 +510,6 @@ export interface FileRouteTypes {
     | '/api/internal/audit-courses'
     | '/api/internal/diagnose-google-ai-pro'
     | '/api/public/download-migration-report'
-    | '/api/public/export-data'
     | '/api/public/migration-report'
     | '/curso/$slug/oferta'
     | '/admin/'
@@ -567,7 +557,6 @@ export interface FileRouteTypes {
     | '/api/internal/audit-courses'
     | '/api/internal/diagnose-google-ai-pro'
     | '/api/public/download-migration-report'
-    | '/api/public/export-data'
     | '/api/public/migration-report'
     | '/curso/$slug/oferta'
     | '/admin'
@@ -618,7 +607,6 @@ export interface FileRouteTypes {
     | '/api/internal/audit-courses'
     | '/api/internal/diagnose-google-ai-pro'
     | '/api/public/download-migration-report'
-    | '/api/public/export-data'
     | '/api/public/migration-report'
     | '/curso/$slug/oferta'
     | '/_authenticated/admin/'
@@ -647,7 +635,6 @@ export interface RootRouteChildren {
   ApiInternalAuditCoursesRoute: typeof ApiInternalAuditCoursesRoute
   ApiInternalDiagnoseGoogleAiProRoute: typeof ApiInternalDiagnoseGoogleAiProRoute
   ApiPublicDownloadMigrationReportRoute: typeof ApiPublicDownloadMigrationReportRoute
-  ApiPublicExportDataRoute: typeof ApiPublicExportDataRoute
   ApiPublicMigrationReportRoute: typeof ApiPublicMigrationReportRoute
   CursoSlugOfertaRoute: typeof CursoSlugOfertaRoute
   ApiPublicWebhooksAsaasRoute: typeof ApiPublicWebhooksAsaasRoute
@@ -970,13 +957,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicDownloadMigrationReportRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/export-data': {
-      id: '/api/public/export-data'
-      path: '/api/public/export-data'
-      fullPath: '/api/public/export-data'
-      preLoaderRoute: typeof ApiPublicExportDataRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/migration-report': {
       id: '/api/public/migration-report'
       path: '/api/public/migration-report'
@@ -1136,7 +1116,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiInternalAuditCoursesRoute: ApiInternalAuditCoursesRoute,
   ApiInternalDiagnoseGoogleAiProRoute: ApiInternalDiagnoseGoogleAiProRoute,
   ApiPublicDownloadMigrationReportRoute: ApiPublicDownloadMigrationReportRoute,
-  ApiPublicExportDataRoute: ApiPublicExportDataRoute,
   ApiPublicMigrationReportRoute: ApiPublicMigrationReportRoute,
   CursoSlugOfertaRoute: CursoSlugOfertaRoute,
   ApiPublicWebhooksAsaasRoute: ApiPublicWebhooksAsaasRoute,
