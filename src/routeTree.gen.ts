@@ -30,6 +30,7 @@ import { Route as AuthenticatedEvolucaoRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as EbookIaSemComplicacaoEntregaRouteImport } from './routes/ebook-ia-sem-complicacao.entrega'
 import { Route as GoogleAiProOfertaRouteImport } from './routes/google-ai-pro.oferta'
+import { Route as PreviewInfluencerComIaRouteImport } from './routes/preview.influencer-com-ia'
 import { Route as SettingsCredenciaisRouteImport } from './routes/settings.credenciais'
 import { Route as TrilhasSlugRouteImport } from './routes/trilhas.$slug'
 import { Route as ValidarCertificadoCodigoRouteImport } from './routes/validar-certificado.$codigo'
@@ -47,6 +48,7 @@ import { Route as AuthenticatedAdminTrilhasRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminUsuariosRouteImport } from './routes/_authenticated/admin/usuarios'
 import { Route as AuthenticatedCertificadosIndexRouteImport } from './routes/_authenticated/certificados.index'
 import { Route as AuthenticatedCertificadosIdRouteImport } from './routes/_authenticated/certificados.$id'
+import { Route as AuthenticatedCourseInfluencerComIaRouteImport } from './routes/_authenticated/course.influencer-com-ia'
 import { Route as AuthenticatedCursoSlugRouteImport } from './routes/_authenticated/curso.$slug'
 import { Route as AuthenticatedQuizModuleIdRouteImport } from './routes/_authenticated/quiz.$moduleId'
 import { Route as ApiInternalAuditCoursesRouteImport } from './routes/api/internal/audit-courses'
@@ -162,6 +164,11 @@ const GoogleAiProOfertaRoute = GoogleAiProOfertaRouteImport.update({
   path: '/google-ai-pro/oferta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreviewInfluencerComIaRoute = PreviewInfluencerComIaRouteImport.update({
+  id: '/preview/influencer-com-ia',
+  path: '/preview/influencer-com-ia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsCredenciaisRoute = SettingsCredenciaisRouteImport.update({
   id: '/credenciais',
   path: '/credenciais',
@@ -260,6 +267,12 @@ const AuthenticatedCertificadosIdRoute =
     path: '/$id',
     getParentRoute: () => AuthenticatedCertificadosRoute,
   } as any)
+const AuthenticatedCourseInfluencerComIaRoute =
+  AuthenticatedCourseInfluencerComIaRouteImport.update({
+    id: '/course/influencer-com-ia',
+    path: '/course/influencer-com-ia',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCursoSlugRoute = AuthenticatedCursoSlugRouteImport.update({
   id: '/curso/$slug',
   path: '/curso/$slug',
@@ -326,6 +339,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/ebook-ia-sem-complicacao/entrega': typeof EbookIaSemComplicacaoEntregaRoute
   '/google-ai-pro/oferta': typeof GoogleAiProOfertaRoute
+  '/preview/influencer-com-ia': typeof PreviewInfluencerComIaRoute
   '/settings/credenciais': typeof SettingsCredenciaisRoute
   '/trilhas/$slug': typeof TrilhasSlugRoute
   '/validar-certificado/$codigo': typeof ValidarCertificadoCodigoRoute
@@ -341,6 +355,7 @@ export interface FileRoutesByFullPath {
   '/admin/trilhas': typeof AuthenticatedAdminTrilhasRoute
   '/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/certificados/$id': typeof AuthenticatedCertificadosIdRoute
+  '/course/influencer-com-ia': typeof AuthenticatedCourseInfluencerComIaRoute
   '/curso/$slug': typeof AuthenticatedCursoSlugRoute
   '/quiz/$moduleId': typeof AuthenticatedQuizModuleIdRoute
   '/api/internal/audit-courses': typeof ApiInternalAuditCoursesRoute
@@ -371,6 +386,7 @@ export interface FileRoutesByTo {
   '/profile': typeof AuthenticatedProfileRoute
   '/ebook-ia-sem-complicacao/entrega': typeof EbookIaSemComplicacaoEntregaRoute
   '/google-ai-pro/oferta': typeof GoogleAiProOfertaRoute
+  '/preview/influencer-com-ia': typeof PreviewInfluencerComIaRoute
   '/settings/credenciais': typeof SettingsCredenciaisRoute
   '/trilhas/$slug': typeof TrilhasSlugRoute
   '/validar-certificado/$codigo': typeof ValidarCertificadoCodigoRoute
@@ -386,6 +402,7 @@ export interface FileRoutesByTo {
   '/admin/trilhas': typeof AuthenticatedAdminTrilhasRoute
   '/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/certificados/$id': typeof AuthenticatedCertificadosIdRoute
+  '/course/influencer-com-ia': typeof AuthenticatedCourseInfluencerComIaRoute
   '/curso/$slug': typeof AuthenticatedCursoSlugRoute
   '/quiz/$moduleId': typeof AuthenticatedQuizModuleIdRoute
   '/api/internal/audit-courses': typeof ApiInternalAuditCoursesRoute
@@ -420,6 +437,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/ebook-ia-sem-complicacao/entrega': typeof EbookIaSemComplicacaoEntregaRoute
   '/google-ai-pro/oferta': typeof GoogleAiProOfertaRoute
+  '/preview/influencer-com-ia': typeof PreviewInfluencerComIaRoute
   '/settings/credenciais': typeof SettingsCredenciaisRoute
   '/trilhas/$slug': typeof TrilhasSlugRoute
   '/validar-certificado/$codigo': typeof ValidarCertificadoCodigoRoute
@@ -435,6 +453,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/trilhas': typeof AuthenticatedAdminTrilhasRoute
   '/_authenticated/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/_authenticated/certificados/$id': typeof AuthenticatedCertificadosIdRoute
+  '/_authenticated/course/influencer-com-ia': typeof AuthenticatedCourseInfluencerComIaRoute
   '/_authenticated/curso/$slug': typeof AuthenticatedCursoSlugRoute
   '/_authenticated/quiz/$moduleId': typeof AuthenticatedQuizModuleIdRoute
   '/api/internal/audit-courses': typeof ApiInternalAuditCoursesRoute
@@ -469,6 +488,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/ebook-ia-sem-complicacao/entrega'
     | '/google-ai-pro/oferta'
+    | '/preview/influencer-com-ia'
     | '/settings/credenciais'
     | '/trilhas/$slug'
     | '/validar-certificado/$codigo'
@@ -484,6 +504,7 @@ export interface FileRouteTypes {
     | '/admin/trilhas'
     | '/admin/usuarios'
     | '/certificados/$id'
+    | '/course/influencer-com-ia'
     | '/curso/$slug'
     | '/quiz/$moduleId'
     | '/api/internal/audit-courses'
@@ -514,6 +535,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/ebook-ia-sem-complicacao/entrega'
     | '/google-ai-pro/oferta'
+    | '/preview/influencer-com-ia'
     | '/settings/credenciais'
     | '/trilhas/$slug'
     | '/validar-certificado/$codigo'
@@ -529,6 +551,7 @@ export interface FileRouteTypes {
     | '/admin/trilhas'
     | '/admin/usuarios'
     | '/certificados/$id'
+    | '/course/influencer-com-ia'
     | '/curso/$slug'
     | '/quiz/$moduleId'
     | '/api/internal/audit-courses'
@@ -562,6 +585,7 @@ export interface FileRouteTypes {
     | '/_authenticated/profile'
     | '/ebook-ia-sem-complicacao/entrega'
     | '/google-ai-pro/oferta'
+    | '/preview/influencer-com-ia'
     | '/settings/credenciais'
     | '/trilhas/$slug'
     | '/validar-certificado/$codigo'
@@ -577,6 +601,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/trilhas'
     | '/_authenticated/admin/usuarios'
     | '/_authenticated/certificados/$id'
+    | '/_authenticated/course/influencer-com-ia'
     | '/_authenticated/curso/$slug'
     | '/_authenticated/quiz/$moduleId'
     | '/api/internal/audit-courses'
@@ -605,6 +630,7 @@ export interface RootRouteChildren {
   TrilhasRoute: typeof TrilhasRouteWithChildren
   TurmasRoute: typeof TurmasRoute
   GoogleAiProOfertaRoute: typeof GoogleAiProOfertaRoute
+  PreviewInfluencerComIaRoute: typeof PreviewInfluencerComIaRoute
   ValidarCertificadoCodigoRoute: typeof ValidarCertificadoCodigoRoute
   ApiInternalAuditCoursesRoute: typeof ApiInternalAuditCoursesRoute
   ApiInternalDiagnoseGoogleAiProRoute: typeof ApiInternalDiagnoseGoogleAiProRoute
@@ -763,6 +789,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GoogleAiProOfertaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/preview/influencer-com-ia': {
+      id: '/preview/influencer-com-ia'
+      path: '/preview/influencer-com-ia'
+      fullPath: '/preview/influencer-com-ia'
+      preLoaderRoute: typeof PreviewInfluencerComIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings/credenciais': {
       id: '/settings/credenciais'
       path: '/credenciais'
@@ -882,6 +915,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCertificadosIdRouteImport
       parentRoute: typeof AuthenticatedCertificadosRoute
     }
+    '/_authenticated/course/influencer-com-ia': {
+      id: '/_authenticated/course/influencer-com-ia'
+      path: '/course/influencer-com-ia'
+      fullPath: '/course/influencer-com-ia'
+      preLoaderRoute: typeof AuthenticatedCourseInfluencerComIaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/curso/$slug': {
       id: '/_authenticated/curso/$slug'
       path: '/curso/$slug'
@@ -999,6 +1039,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedEvolucaoRoute: typeof AuthenticatedEvolucaoRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedCourseInfluencerComIaRoute: typeof AuthenticatedCourseInfluencerComIaRoute
   AuthenticatedCursoSlugRoute: typeof AuthenticatedCursoSlugRoute
   AuthenticatedQuizModuleIdRoute: typeof AuthenticatedQuizModuleIdRoute
 }
@@ -1009,6 +1050,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedEvolucaoRoute: AuthenticatedEvolucaoRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedCourseInfluencerComIaRoute:
+    AuthenticatedCourseInfluencerComIaRoute,
   AuthenticatedCursoSlugRoute: AuthenticatedCursoSlugRoute,
   AuthenticatedQuizModuleIdRoute: AuthenticatedQuizModuleIdRoute,
 }
@@ -1068,6 +1111,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrilhasRoute: TrilhasRouteWithChildren,
   TurmasRoute: TurmasRoute,
   GoogleAiProOfertaRoute: GoogleAiProOfertaRoute,
+  PreviewInfluencerComIaRoute: PreviewInfluencerComIaRoute,
   ValidarCertificadoCodigoRoute: ValidarCertificadoCodigoRoute,
   ApiInternalAuditCoursesRoute: ApiInternalAuditCoursesRoute,
   ApiInternalDiagnoseGoogleAiProRoute: ApiInternalDiagnoseGoogleAiProRoute,
